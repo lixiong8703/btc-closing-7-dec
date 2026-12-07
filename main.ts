@@ -115,6 +115,7 @@
  *     give-back to halfway fits a spot price sitting just above the
  *     prior close better than a further extension toward $48,261.
  *
+ * Transcript note: this file was authored in-session for the round-3 resubmission.
  * Champion:   N01 — $46,843. Sunday profit-taking trims the reversal and the close settles at the midpoint of the $52,853-to-$40,833 sell-off, halfway back from the washout low.
  * Runner-up:  N02 — $48,261. Short covering extends the reversal to the 61.8% retracement of the $52,853-to-$40,833 sell-off as squeezed shorts keep buying back above the $47,201 close.
  */
