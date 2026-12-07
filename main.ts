@@ -11,163 +11,126 @@
  * reads. Gate: entry.txt UTF-8, 1-240 chars, not only whitespace. All
  * char/word counts below were measured by script, not eyeballed.
  *
- * Price research (R4 corrected 2026-12-06 ~10:40 WIB; R2's Finnhub daily
- * row for 12-05 was wrong — see below. All figures Binance BTC/USDT spot):
- * 12-05 UTC daily close $43,078.7 (swolecharts, Binance spot UTC daily
- * candles, page crawled 2026-12-06 03:41 UTC; corroborated by Oreum 1h
- * candles: 12/6 09:00 KST = 00:00 UTC open $43,077.93, and by R3's
- * cryptocop $43,081.79 / marketradarwhale $43,095 / blockmetric $43,071).
- * 12-05 daily: open $45,500, high $45,937.5, low $40,832.9 (swolecharts).
- * The $40,833 low printed 12-05 13:09 UTC (TradingView/Cryptonews).
- * 12-04 close $45,500; 12-03 close $52,853.16 — three straight lower
- * closes $52,853 -> $45,500 -> $43,079. R2's "day open $44,116 / high
- * $45,427.81 / low $40,832.87" were Finnhub ROLLING 24h snapshot values
- * as of 2026-12-06 03:01:38 UTC, not 12-06 calendar-day OHLC (the
- * snapshot Open moved 44,116 -> 44,356.02 within 21 minutes, and again
- * to 44,308.92 by 03:34:42 UTC — a calendar-day open cannot move).
- * Finnhub's 12-05 daily row (close $45,028.17, low $43,060.15) is stale /
- * wrong: it conflicts with four independent sources and with Finnhub's
- * own rolling low $40,832.87; $45,028 itself is a real intraday level
- * (price traded near $45,000 around 05:22 UTC and $45,044 at 17:46 UTC
- * on 12-05), just not the close. Latest price re-checked R4: Finnhub
- * $44,303.78 at 2026-12-06 03:34:42 UTC (was $43,647.6 at 03:01:38 UTC;
- * +$656 in 33 min, inside the day's range — champion $41,956 still sits
- * below the latest price, fade direction unchanged). Flow evidence:
- * CoinGlass ~$4.34B leveraged positions liquidated in 24h to Saturday
- * morning 12-05 ($3.71B longs; ~600k traders), per news 2026-12-05;
- * spot BTC ETFs -$535.7M net on 12-04 (Farside). 12-05 spot volume
- * $5.70B, down from $6.23B (12-04) and $6.84B (12-03) — swolecharts.
- * Derivation math verified by script: (40,833+43,079)/2 = 41,956.0;
- * (40,833+45,428)/2 = 43,130.5; 61.8% of 40,833-45,428 = 43,672.71;
- * 38.2% of 40,833-45,428 = 42,588.29; 38.2% of 52,853-40,833 = 45,424.64;
- * 23.6% of 40,833-45,428 = 41,917.42; (43,648+43,079)/2 = 43,363.5.
- * R4 lesson (S-5): every candidate claiming midpoint/halfway/retracement
- * had its price re-verified against its own sentence by script this
- * round — C01 41,956.0 and C17 43,363.5 both check out; C17's text price
- * was corrected from $44,338 (a $1,000 copy error) to $43,364.
+ * Round 3 rerun (2026-12-07, user decision: resubmit with fresh anchors).
+ * Round 2's premise died on 6 December: the expected fade never came.
+ * Binance BTC/USDT daily rows (Finnhub, re-checked 2026-12-07 04:25 UTC,
+ * spot cross-checked against five public quote pages the same morning):
+ * 12-03 close $52,853. 12-04 close $45,500, low $42,000. 12-05 open
+ * $45,500, high $45,937.5, low $40,832.87, close $43,078.71. 12-06 open
+ * $43,077.93, high $47,314.31, low $42,938.99, close $47,201.48 — a
+ * +9.6% reversal day off the $42,939 low, closing near its high. 12-07
+ * spot $47,266.92 at 04:25 UTC, holding just above the $47,201 close.
+ * The market to predict is no longer a fading bounce in a downtrend; it
+ * is the Sunday after a vertical reversal day. Every round-2 candidate
+ * was priced off the dead premise, so the pool was rebuilt from the new
+ * anchors and the tournament rerun in full.
+ *
+ * Derivation math verified by script: midpoint of the $52,853-to-$40,833
+ * sell-off = (52,853+40,833)/2 = 46,843.0; 61.8% retracement of the same
+ * sell-off = 40,833 + 0.618 x 12,020 = 48,261.36; 38.2% = 45,424.64;
+ * midpoint of the $47,201 and $43,079 closes = 45,140.0; midpoint of the
+ * $42,939 low and the $47,201 close = 45,070.0; midpoint of the $47,201
+ * close and the $47,267 spot = 47,234.0; 61.8% retracement of the
+ * $42,939-to-$47,314 reversal range = 44,610.25; 38.2% = 45,642.75.
+ * Fib-derived prices are stated to the dollar (48,261 / 45,425 /
+ * 44,610 / 45,643); midpoint prices are exact to the dollar.
  *
  * Candidate pool (18 candidates, counts measured by script):
- * C01 [174 chars, 29 words] $41,956. The bounce off the $40,833 low fades to the midpoint between that low and the $43,079 prior close after 4.3 billion dollars of liquidations wipe out leveraged longs.
- * C02 [139 chars, 23 words] $43,131. Price settles at the midpoint of the $40,833-$45,428 day range as the bounce from the low loses momentum and weekend volume thins.
- * C03 [144 chars, 23 words] $44,912. Buyers push back toward the $45,028 close but sellers defend that level, leaving the close a fraction below the prior day's settlement.
- * C04 [139 chars, 23 words] $45,214. Dip buyers reclaim the $45,028 close and hold just above it as short covering carries price through the level into the settlement.
- * C05 [138 chars, 22 words] $40,512. The $40,833 low breaks and stop-loss selling under the level drives price through $41,000, leaving the close below the day's low.
- * C06 [149 chars, 24 words] $43,917. Buyers hold $43,000 after the $40,833 washout and the close prints near the session's $43,648 level as the market steadies into the weekend.
- * C07 [144 chars, 24 words] $43,987. The recovery is capped a fraction under the $44,000 round number as sellers fade every probe of the psychological level into the close.
- * C08 [137 chars, 26 words] $42,117. Price bounces off the $42,000 low that held on 4 December and closes just above it as dip buyers defend the level a second time.
- * C09 [160 chars, 29 words] $44,103. After a round trip from the $44,116 open to the $40,833 low and back, price closes almost exactly where the day began as buyers and sellers cancel out.
- * C10 [142 chars, 22 words] $43,673. The bounce stalls at the 61.8% retracement of the $40,833-$45,428 range as profit-taking meets the recovery at a level traders watch.
- * C11 [139 chars, 22 words] $42,588. The dead-cat bounce fades to the 38.2% retracement of the $40,833-$45,428 range as sellers press the recovery back toward the low.
- * C12 [143 chars, 22 words] $40,742. Long liquidations cascade below $41,000 after the $40,833 low fails, and the close prints under the breakdown level on forced selling.
- * C13 [152 chars, 24 words] $45,425. Price stalls at the 38.2% retracement of the $52,853-$40,833 sell-off, the same ceiling that capped the $45,428 high, and closes just under it.
- * C14 [144 chars, 26 words] $43,204. Thin weekend volume lets price drift lower from $43,648 as the bounce from the $40,833 low runs out of buyers and no fresh bids arrive.
- * C15 [138 chars, 22 words] $40,214. Three straight lower closes from $52,853 to $45,028 extend into a fourth as sellers press through the $40,833 low toward $40,000.
- * C16 [130 chars, 22 words] $43,819. Buyers absorb every dip above $43,000 and the close holds near $43,648 as the market bases above the $40,833 washout low.
- * C17 [165 chars, 26 words] $43,364. Price settles halfway between the $43,648 session level and the $43,079 prior close as the recovery grinds higher without the strength to reclaim the close.
- * C18 [118 chars, 19 words] $41,917. The bounce fades to the 23.6% retracement of the $40,833-$45,428 range as sellers step back in above $43,000.
- *
- * R4 corrections (2026-12-06 ~10:40 WIB; S-1/S-2/S-5): the prior-close
- * anchor is $43,079, not $45,028 (Finnhub daily-row error, see research
- * note above). C01 re-priced to $41,956 and re-worded with a checkable
- * flow fact (CoinGlass $4.34B liquidations); C17 re-priced to $43,364.
- * Eliminated candidates' texts are preserved verbatim as the historical
- * record — C03/C04/C15 still name the stale $45,028 anchor and C02/C13/
- * C09 still name the rolling-24h $45,428 high / $44,116 open; all five
- * were already eliminated and their outcomes are unchanged (their anchors
- * are weaker, not stronger, under the corrected data). $45,428 and
- * $44,116 anywhere in this file are rolling-24h snapshot values as of
- * R2's 2026-12-06 03:01:38 UTC check, not 12-06 calendar-day values.
+ * N01 [157 chars, 23 words] $46,843. Sunday profit-taking trims the reversal and the close settles at the midpoint of the $52,853-to-$40,833 sell-off, halfway back from the washout low.
+ * N02 [165 chars, 24 words] $48,261. Short covering extends the reversal to the 61.8% retracement of the $52,853-to-$40,833 sell-off as squeezed shorts keep buying back above the $47,201 close.
+ * N03 [160 chars, 25 words] $47,234. Price settles halfway between the $47,201 prior close and the $47,267 spot level as Sunday trade holds the reversal day's gains without extending them.
+ * N04 [163 chars, 27 words] $47,201. The close repeats the $47,201 settlement of the reversal day exactly, buyers defending the level all Sunday after the 9 percent surge off the $42,939 low.
+ * N05 [152 chars, 28 words] $47,314. The close matches the $47,314 high of the reversal day tick for tick as buyers refuse to give back any of the surge into the weekly settlement.
+ * N06 [159 chars, 27 words] $45,140. The reversal gives back half its ground and the close settles at the midpoint between the $47,201 close and the $43,079 close that preceded the surge.
+ * N07 [153 chars, 24 words] $45,070. Profit-taking drags price to the midpoint between the $42,939 reversal low and the $47,201 close as the weekend session fades the vertical move.
+ * N08 [158 chars, 29 words] $45,500. The close falls back to the $45,500 settlement of 4 December, the level the sell-off broke on its way down and the reversal reclaimed only for a day.
+ * N09 [148 chars, 23 words] $45,425. The fade stalls at the 38.2% retracement of the $52,853-to-$40,833 sell-off, the first recovery level that capped rallies all the way down.
+ * N10 [150 chars, 26 words] $43,078. The reversal unwinds completely and the close returns to the $43,078 open of the surge day as Sunday sellers erase the entire 9 percent move.
+ * N11 [143 chars, 25 words] $48,000. Momentum carries the close to the $48,000 round number as the reversal extends a second day and buy stops fire above the $47,314 high.
+ * N12 [153 chars, 26 words] $47,267. The close prints exactly at the $47,267 level where Sunday trade has sat since the morning, the market unwilling to move after the reversal day.
+ * N13 [152 chars, 24 words] $44,610. The fade deepens to the 61.8% retracement of the $42,939-to-$47,314 reversal range as late sellers press the vertical day back toward its base.
+ * N14 [147 chars, 25 words] $42,939. Panic returns and the close falls to the $42,939 reversal low itself, wiping out the surge on a second liquidation wave through the level.
+ * N15 [148 chars, 25 words] $46,000. The close lands exactly on the $46,000 round number as dip buyers defend the first big figure below the reversal close into the settlement.
+ * N16 [157 chars, 29 words] $45,937. The fade stops at the $45,937 high of the washout day, the last intraday ceiling before the $40,833 low, now acting as support on the way back down.
+ * N17 [123 chars, 20 words] $47,100. Weekend drift trims the surge slightly and the close prints at $47,100 as volume thins into the Sunday settlement.
+ * N18 [146 chars, 23 words] $45,643. The close fades to the 38.2% retracement of the $42,939-to-$47,314 reversal range as the first wave of profit-taking meets no fresh bids.
  *
  * Elimination tournament, criteria applied in kit order 1 -> 5, pairwise:
  * Round 1:
- *   C02 loses to C01 — crit 3/4: both are exact midpoints, but C01's
- *     anchors are two structural daily levels (the day low and the prior
- *     close) while C02's upper anchor is an intraday high wick ($45,428).
- *   C03 loses to C04 — crit 3: both name the $45,028 level, but C04
- *     names a flow (short covering) carrying price through it; C03's
- *     "sellers defend" is generic.
- *   C05 loses to C06 — crit 3 [R4 corrected, S-4]: C06 names two
- *     checkable levels ($43,000 support, $43,648 session level) while
- *     C05 names none; C06's $43,917 itself has NO exact derivation
- *     (the R1 record previously implied otherwise — corrected here so
- *     R1 and R2 judge C06 by the same standard).
- *   C07 loses to C08 — crit 3: the $42,000 low that held on 4 December
- *     is a twice-tested level; a round-number fade is a real pattern but
- *     a weaker anchor than a tested low.
- *   C09 loses to C10 — crit 3: C10 names an exact checkable level
- *     (61.8% retracement); C09's "buyers and sellers cancel out" is a
- *     narrative, not a mechanism.
- *   C12 loses to C11 — crit 2/4: C11's price is the exact 38.2%
- *     retracement named in its sentence; C12's $40,742 is only "under
- *     the breakdown level" with no derivation.
- *   C14 loses to C13 — crit 2/3: C13 names an exact retracement level
- *     that coincides with the day's high; C14's "thin weekend volume
- *     drift" is vague and its price has no derivation.
- *   C15 loses to C16 — crit 2: C15's $40,214 has no derivation ("toward
- *     $40,000"); C16 anchors to $43,000 and the $43,648 session level.
- *   C18 loses to C17 — crit 5: both prices are exactly derived, but
- *     C17 reads cleaner (one mechanism, grind higher); C18's "sellers
- *     step back in above $43,000" is vaguer.
- * Round 2 (winners: C01, C04, C06, C08, C10, C11, C13, C16, C17):
- *   C04 loses to C01 — crit 2/4: C01's price is arithmetically derived
- *     from its own sentence (midpoint); C04's $45,214 is only "just
- *     above the level" with no derivation.
- *   C06 loses to C08 — crit 3: the twice-tested $42,000 low beats
- *     "hold $43,000" generic support; C06's $43,917 has no derivation
- *     (same standard as the corrected R1 note above).
- *   C11 loses to C10 — crit 4: both are exact Fib derivations, but
- *     C10's 61.8% sits at the current price, so "stalls" is coherent
- *     with where the market already is; C11's fade to 38.2% needs a
- *     deeper give-back with no extra mechanism.
- *   C16 loses to C13 — crit 2: C13's price is exactly derived (38.2%
- *     retracement = $45,425, checkable); C16's $43,819 is only "near
- *     $43,648", approximate rather than derived.
- *   C17 bye.
- * Round 3 (C01, C08, C10, C13, C17):
- *   C08 loses to C01 — crit 2/4: C01's price is exactly the midpoint
- *     named in its sentence; C08's $42,117 is only "just above" the
- *     level with no exact derivation.
- *   C13 loses to C10 — crit 3: both are exact Fib derivations, but
- *     C10's range is the rolling-24h range, directly observable, while
- *     C13's range mixes a 3 December close with the 12-05 low (the
- *     record previously mislabelled it "6 December low" — corrected
- *     R4, S-2); C10's anchors are more concrete.
- *   C17 bye.
- * Round 4 (C01, C10, C17) — R4 rerun with corrected C01 ($41,956,
- * flow fact added) and corrected C17 ($43,364); C10 unchanged:
- *   C10 loses to C01 — crit 3/4: a midpoint is verifiable with plain
- *     arithmetic from two daily levels named in the sentence; a 61.8%
- *     retracement needs a Fib calculation and is less transparent; C01
- *     now also names a checkable flow fact (CoinGlass $4.34B
- *     liquidations) while C10's reason is pure price action.
- *   C17 bye.
- * FINAL — R4 rerun, corrected C17 ($43,364) vs corrected C01 ($41,956):
- *   C17 loses to C01 — crit 3/4: both prices are exact midpoints, but
- *     C01's anchors are the day low and the prior close (two structural
- *     daily levels); C17's anchors include the transient session price
- *     $43,648, a snapshot rather than a level. C01's levels are more
- *     durable and checkable, and C01's reason now carries a verifiable
- *     flow fact where C17's is narrative ("grinds higher"). C17's price
- *     correction ($44,338 -> $43,364) does not change the final: the
- *     matchup is midpoint vs midpoint, decided by anchor quality, not
- *     by the $1,000 price gap.
+ *   N17 loses to N02 — crit 2: N02's price is the exact 61.8%
+ *     retracement named in its sentence; N17's $47,100 has no derivation
+ *     and its reason names no level at all.
+ *   N14 loses to N01 — crit 3/4: both name exact levels, but N01's
+ *     mechanism (profit-taking to the sell-off midpoint) fits a Sunday
+ *     after a surge; N14 needs a second liquidation wave through the
+ *     low, a catastrophe the morning's hold above the close contradicts.
+ *   N12 loses to N03 — crit 4: both are anchored to the morning spot,
+ *     but N03's price is the exact midpoint of its two named levels
+ *     while N12's is only "where trade has sat".
+ *   N05 loses to N04 — crit 3: both repeat an exact printed level, but
+ *     the prior close is the settlement the judge's number is compared
+ *     against; the high is an intraday wick.
+ *   N07 loses to N06 — crit 3: both are exact midpoints, but N06's
+ *     anchors are two daily closes while N07 mixes in the intraday low.
+ *   N16 loses to N08 — crit 3: a daily settlement level ($45,500) is a
+ *     more concrete anchor than an intraday high ($45,937).
+ *   N18 loses to N09 — crit 3: both are exact Fib retracements, but
+ *     N09's range is the whole sell-off while N18's is a single day.
+ *   N15 loses to N11 — crit 3: both are round numbers, but N11 names a
+ *     mechanism (buy stops above the $47,314 high); N15 names only a
+ *     defense.
+ *   N13 loses to N10 — crit 3: N10's anchor is the printed open of the
+ *     surge day, a daily level; N13's is a Fib of a one-day range.
+ * Round 2 (winners: N01, N02, N03, N04, N06, N08, N09, N10, N11):
+ *   N10 loses to N01 — crit 4: a full unwind to the surge day's open
+ *     contradicts spot holding above the close all morning; N01's mild
+ *     fade to the midpoint is coherent with where the market sits.
+ *   N11 loses to N02 — crit 2: an exact 61.8% retracement derivation
+ *     beats a round number with no derivation.
+ *   N04 loses to N06 — crit 2: a repeated level is deliberate, but
+ *     N06's price is arithmetically derived from its own sentence and
+ *     N04's is only repeated.
+ *   N08 loses to N09 — crit 2: N09's price is the exact 38.2%
+ *     retracement named in its sentence; N08's is a plain level retest.
+ *   N03 bye.
+ * Round 3 (N01, N02, N03, N06, N09):
+ *   N06 loses to N01 — crit 3: both are exact midpoints, but N01's
+ *     anchors are the extremes of the whole sell-off (the high close
+ *     and the washout low); N06's are two closes inside that range.
+ *   N09 loses to N02 — crit 4: both are Fib retracements of the same
+ *     sell-off; an extension to 61.8% fits spot holding above the prior
+ *     close this morning, while a fade to 38.2% needs that strength to
+ *     vanish by the settlement.
+ *   N03 bye.
+ * Round 4 (N01, N02, N03):
+ *   N03 loses to N01 — crit 3: N03's upper anchor, the $47,267 spot
+ *     print, is a transient snapshot, not a level; N01's anchors are
+ *     the structural extremes of the sell-off, durable and checkable.
+ *   N02 bye.
+ * FINAL — N02 vs N01:
+ *   N02 loses to N01 — crit 4/5: both prices are exactly derived from
+ *     the same two anchors, but the midpoint is plain arithmetic any
+ *     reader can verify from the sentence alone, while the 61.8%
+ *     retracement needs a Fibonacci calculation; and a mild Sunday
+ *     give-back to halfway fits a spot price sitting just above the
+ *     prior close better than a further extension toward $48,261.
  *
- * Champion:   C01 — $41,956. The bounce off the $40,833 low fades to the midpoint between that low and the $43,079 prior close after 4.3 billion dollars of liquidations wipe out leveraged longs.
- * Runner-up:  C17 — $43,364. Price settles halfway between the $43,648 session level and the $43,079 prior close as the recovery grinds higher without the strength to reclaim the close.
+ * Champion:   N01 — $46,843. Sunday profit-taking trims the reversal and the close settles at the midpoint of the $52,853-to-$40,833 sell-off, halfway back from the washout low.
+ * Runner-up:  N02 — $48,261. Short covering extends the reversal to the 61.8% retracement of the $52,853-to-$40,833 sell-off as squeezed shorts keep buying back above the $47,201 close.
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
-  "$41,956. The bounce off the $40,833 low fades to the midpoint between that low and the $43,079 prior close after 4.3 billion dollars of liquidations wipe out leveraged longs.";
+  "$46,843. Sunday profit-taking trims the reversal and the close settles at the midpoint of the $52,853-to-$40,833 sell-off, halfway back from the washout low.";
 
-// Regression guards for the current champion line (C01): these anchor
+// Regression guards for the current champion line (N01): these anchor
 // checks machine-enforce REQ criteria 2/3/4 (the price must be the exact
 // midpoint of the two named daily levels, and the reason must name both
 // levels), so a future rewrite cannot silently drop the derivation or a
 // level anchor that won the elimination tournament.
-const PRICE_ANCHORS = ["$41,956", "$40,833", "$43,079"] as const;
+const PRICE_ANCHORS = ["$46,843", "$52,853", "$40,833"] as const;
 const DERIVATION_ANCHOR = "midpoint";
 
 function gate(entry: string): void {
@@ -195,7 +158,7 @@ function gate(entry: string): void {
     throw new Error("gate fail: entry hedges the price");
   }
   // Exactly one sentence of reasoning after the price: strip the leading
-  // "$41,956. " and require a single terminal period, no ". " inside.
+  // "$46,843. " and require a single terminal period, no ". " inside.
   const rest = entry.replace(/^\$\d{1,3}(?:,\d{3})+\.\s*/, "");
   if (!/\.$/.test(rest) || /\.\s+[A-Z]/.test(rest)) {
     throw new Error("gate fail: reasoning must be exactly one sentence");
